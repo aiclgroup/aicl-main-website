@@ -3,9 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AICL — A group of ten companies</title>
-  <meta name="description" content="AICL is the parent group of ten companies across commerce, travel and study, agency services, research and media.">
+  <title>AICL — Albar International Consultancy Ltd.</title>
+  <meta name="description" content="Albar International Consultancy Ltd. (AICL) is the parent group of ten companies across commerce, travel and study, agency services, research and media.">
   <meta name="theme-color" content="#0B1B33">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AICL: ten companies, one group">
+  <meta property="og:description" content="Albar International Consultancy Ltd. is the parent group of ten companies across commerce, travel and study, agency services, research and media.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1B33'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' font-weight='600' fill='%23D4B062' text-anchor='middle'%3EA%3C/text%3E%3Crect x='20' y='48' width='24' height='2' fill='%23D4B062'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -256,9 +261,11 @@
     /* ---------- Footer ---------- */
     .site-footer { background: var(--navy-950); color: var(--on-navy-muted); padding: var(--s8) 0 var(--s6); font-size: 0.9375rem; }
     .foot-grid { display: grid; grid-template-columns: 1.2fr repeat(5, 1fr); gap: var(--s6); }
-    .foot-grid h5 { margin: 0 0 var(--s3); color: var(--on-navy); font: 600 0.8125rem/1.3 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; }
-    .foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-    .foot-grid a { text-decoration: none; }
+    .foot-grid h2 { margin: 0 0 var(--s3); color: var(--on-navy); font: 600 0.8125rem/1.3 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; }
+    .foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+    .foot-grid li { min-height: 28px; display: flex; align-items: center; }
+    .foot-grid a, .foot-base a { text-decoration: none; display: inline-flex; align-items: center; min-height: 28px; }
+    .foot-brand .wordmark b { color: var(--on-navy); }
     .foot-grid a:hover { color: var(--on-navy); text-decoration: underline; }
     .foot-brand p { margin-top: var(--s3); max-width: 28ch; }
     .foot-base { margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid var(--line-on-navy); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3); font-size: 0.875rem; }
@@ -295,7 +302,7 @@
       <div class="wrap">
         <div>
           <h1 id="hero-title">Ten companies. <em>One group.</em></h1>
-          <p>AICL is the parent of ten companies across commerce, travel and study, agency services, research and media. Each one runs on its own, and every one of them is a sister concern of AICL.</p>
+          <p>Albar International Consultancy Ltd. (AICL) is the parent of ten companies across commerce, travel and study, agency services, research and media. Each one runs on its own, and every one of them is a sister concern of AICL.</p>
           <div class="hero-actions">
             <a class="btn btn-gold" href="#companies">See our companies</a>
             <a class="btn btn-ghost" href="#contact">Contact the group</a>
@@ -476,7 +483,7 @@
           <div class="portrait" aria-hidden="true">AB</div>
           <div>
             <h3>Abdullah Al Bari</h3>
-            <p class="role">Founder</p>
+            <p class="role">Founder &amp; CEO</p>
             <p class="bio">Founded AICL and leads the group and its companies.</p>
           </div>
         </div>
@@ -496,8 +503,8 @@
           </ul>
         </div>
 
-        <!-- Set data-endpoint to the chosen form backend's URL. While empty, the form explains it isn't connected. -->
-        <form id="contact-form" data-endpoint="" novalidate>
+        <!-- PLACEHOLDER: replace data-mailto with the real group inbox. Submitting opens the visitor's email app with the message filled in. -->
+        <form id="contact-form" data-mailto="contact@aicl.example" novalidate>
           <div class="row">
             <label>Name<input name="name" autocomplete="name" required placeholder="Your name"></label>
             <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
@@ -531,17 +538,17 @@
     <div class="wrap">
       <div class="foot-grid">
         <div class="foot-brand">
-          <a class="wordmark" href="#top" aria-label="AICL home"><b style="color: var(--on-navy)">AICL</b><i aria-hidden="true"></i><span>Group</span></a>
+          <a class="wordmark" href="#top" aria-label="AICL home"><b>AICL</b><i aria-hidden="true"></i><span>Group</span></a>
           <p>The parent group of ten sister concerns.</p>
         </div>
-        <div><h5>Commerce</h5><ul><li><a href="https://aiclhq.github.io/Deshi_Bazaar/">Deshi Bazaar</a></li><li>Albar Sourcing</li></ul></div>
-        <div><h5>Travel &amp; Study</h5><ul><li>China–BD Travel</li><li>Student Admission</li></ul></div>
-        <div><h5>Agency</h5><ul><li>Vob Agency</li><li>Newsletter Agency</li></ul></div>
-        <div><h5>Research</h5><ul><li>Sigmah Research Lab</li><li>Team HAVEN</li></ul></div>
-        <div><h5>Media</h5><ul><li>AICL Blog</li><li>Daily Vlog</li></ul></div>
+        <div><h2>Commerce</h2><ul><li><a href="https://aiclhq.github.io/Deshi_Bazaar/">Deshi Bazaar</a></li><li>Albar Sourcing</li></ul></div>
+        <div><h2>Travel &amp; Study</h2><ul><li>China–BD Travel</li><li>Student Admission</li></ul></div>
+        <div><h2>Agency</h2><ul><li>Vob Agency</li><li>Newsletter Agency</li></ul></div>
+        <div><h2>Research</h2><ul><li>Sigmah Research Lab</li><li>Team HAVEN</li></ul></div>
+        <div><h2>Media</h2><ul><li>AICL Blog</li><li>Daily Vlog</li></ul></div>
       </div>
       <div class="foot-base">
-        <span>© 2026 AICL. All rights reserved.</span>
+        <span>© 2026 Albar International Consultancy Ltd. All rights reserved.</span>
         <a href="#top">Back to top</a>
       </div>
     </div>
@@ -563,9 +570,13 @@
     // Contact form
     const form = document.getElementById('contact-form');
     const msg = document.getElementById('form-msg');
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       msg.className = 'form-msg';
+      form.querySelectorAll('input, textarea').forEach((f) => {
+        f.setAttribute('aria-invalid', String(!f.validity.valid));
+        f.setAttribute('aria-describedby', 'form-msg');
+      });
       if (!form.checkValidity()) {
         const first = form.querySelector(':invalid');
         msg.textContent = first.type === 'email' && first.value
@@ -575,26 +586,14 @@
         first.focus();
         return;
       }
-      const endpoint = form.dataset.endpoint;
-      if (!endpoint) {
-        msg.textContent = 'This form isn’t connected yet. Your message was not sent.';
-        msg.classList.add('err');
-        return;
-      }
-      const btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true; btn.textContent = 'Sending…';
-      try {
-        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-        if (!res.ok) throw new Error(res.status);
-        form.reset();
-        msg.textContent = 'Thanks. Your message is on its way, and we’ll reply by email.';
-        msg.classList.add('ok');
-      } catch {
-        msg.textContent = 'Your message couldn’t be sent. Check your connection and try again.';
-        msg.classList.add('err');
-      } finally {
-        btn.disabled = false; btn.textContent = 'Send message';
-      }
+      // Hand the message to the visitor's email app (mailto), since no form backend is set up yet.
+      const data = new FormData(form);
+      const company = form.querySelector('select[name="company"]').selectedOptions[0].textContent;
+      const subject = `Enquiry for ${company} from ${data.get('name')}`;
+      const body = `${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`;
+      window.location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      msg.textContent = 'Your email app should open with the message ready. Press send there to reach us.';
+      msg.classList.add('ok');
     });
   </script>
 </body>
