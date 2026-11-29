@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AICL — A group of ten companies</title>
+  <meta name="description" content="AICL is the parent group of ten companies across commerce, travel and study, agency services, research and media.">
+  <meta name="theme-color" content="#0B1B33">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Tokens mirror packages/network/tokens.json */
+    :root {
+      --navy-950: #07111F;
+      --navy-900: #0B1B33;
+      --navy-800: #13284A;
+      --navy-700: #1E3A63;
+      --gold-300: #E4C98A;
+      --gold-400: #D4B062;
+      --gold-500: #C29A45;
+      --gold-700: #7A5A14;
+      --ivory: #F7F4EC;
+      --paper: #FFFFFF;
+      --ink: #0B1B33;
+      --ink-muted: #4A5873;
+      --on-navy: #F3EFE4;
+      --on-navy-muted: #B4C0D4;
+      --line: #DDD6C4;
+      --line-on-navy: #2A4370;
+
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Public Sans", system-ui, sans-serif;
+
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
+      --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+      --r-sm: 4px; --r-md: 8px; --r-lg: 16px;
+
+      --wrap: 1180px;
+      --gutter: clamp(16px, 4vw, 40px);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; scrollbar-color: var(--navy-700) var(--ivory); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      caret-color: var(--gold-700);
+    }
+    ::selection { background: var(--gold-300); color: var(--navy-950); }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+    :focus-visible { outline: 2px solid var(--gold-500); outline-offset: 3px; border-radius: 2px; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+    p { margin: 0; text-wrap: pretty; }
+
+    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--gold-400); color: var(--navy-950); padding: 8px 14px; border-radius: var(--r-sm); z-index: 100; font-weight: 600; }
+    .skip:focus { left: 8px; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--navy-900);
+      color: var(--on-navy);
+      border-bottom: 1px solid var(--line-on-navy);
+    }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .wordmark { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; }
+    .wordmark b { font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; letter-spacing: 0.02em; }
+    .wordmark span { font-size: 0.8125rem; color: var(--on-navy-muted); letter-spacing: 0.04em; }
+    .wordmark i { width: 22px; height: 2px; background: var(--gold-400); align-self: center; }
+
+    .nav { display: flex; align-items: center; gap: var(--s6); }
+    .nav a { text-decoration: none; font-size: 0.9375rem; color: var(--on-navy-muted); transition: color .2s; }
+    .nav a:hover { color: var(--on-navy); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font: 600 0.9375rem/1 var(--font-body);
+      padding: 12px 20px; border-radius: var(--r-sm);
+      text-decoration: none; cursor: pointer; border: 1px solid transparent;
+      transition: background-color .2s, color .2s, border-color .2s, transform .2s var(--ease-out);
+    }
+    .btn-gold { background: var(--gold-400); color: var(--navy-950); }
+    .btn-gold:hover { background: var(--gold-300); }
+    .btn-gold:active { transform: translateY(1px); }
+    .btn-ghost { border-color: var(--line-on-navy); color: var(--on-navy); }
+    .btn-ghost:hover { border-color: var(--gold-400); }
+    .nav .btn { color: var(--navy-950); }
+    .nav .btn:hover { color: var(--navy-950); }
+
+    .menu-btn { display: none; background: none; border: 1px solid var(--line-on-navy); color: var(--on-navy); border-radius: var(--r-sm); width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer; }
+    .menu-btn svg { width: 20px; height: 20px; }
+    .menu-btn .i-close { display: none; }
+    .menu-btn[aria-expanded="true"] .i-open { display: none; }
+    .menu-btn[aria-expanded="true"] .i-close { display: block; }
+
+    @media (max-width: 760px) {
+      .menu-btn { display: inline-flex; }
+      .nav {
+        position: absolute; top: 68px; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--navy-900); border-bottom: 1px solid var(--line-on-navy);
+        padding: var(--s2) var(--gutter) var(--s5);
+        display: none;
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 14px 0; border-bottom: 1px solid var(--line-on-navy); font-size: 1rem; }
+      .nav .btn { margin-top: var(--s4); justify-content: center; border-bottom: 0; padding: 14px 20px; }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero { background: var(--navy-900); color: var(--on-navy); overflow: hidden; }
+    .hero .wrap {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--s7);
+      align-items: center; padding-top: clamp(56px, 9vw, 112px); padding-bottom: clamp(56px, 9vw, 112px);
+    }
+    .hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.5rem); font-weight: 400; letter-spacing: -0.03em; max-width: 13ch; }
+    .hero h1 em { font-style: italic; color: var(--gold-400); }
+    .hero p { margin-top: var(--s5); font-size: 1.1875rem; color: var(--on-navy-muted); max-width: 46ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+
+    .tree { width: 100%; height: auto; }
+    .tree .ln { fill: none; stroke: var(--gold-500); stroke-width: 1.25; }
+    .tree .ln-soft { stroke: var(--line-on-navy); }
+    .tree .node-root { fill: var(--navy-800); stroke: var(--gold-400); stroke-width: 1.25; }
+    .tree .node-sector { fill: var(--gold-400); }
+    .tree .node-co { fill: var(--navy-900); stroke: var(--on-navy-muted); stroke-width: 1.25; }
+    .tree text { font-family: var(--font-body); fill: var(--on-navy-muted); font-size: 11px; letter-spacing: 0.08em; text-anchor: middle; text-transform: uppercase; }
+    .tree .root-label { font-family: var(--font-display); fill: var(--on-navy); font-size: 15px; letter-spacing: 0.06em; text-transform: none; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .tree .ln { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.6s var(--ease-out) forwards; }
+      .tree .l2 { animation-delay: .35s; }
+      .tree .l3 { animation-delay: .7s; }
+      .tree .node-sector, .tree .node-co, .tree text:not(.root-label) { opacity: 0; animation: appear .6s var(--ease-out) forwards; }
+      .tree .node-sector { animation-delay: .6s; }
+      .tree .node-co, .tree text:not(.root-label) { animation-delay: 1s; }
+    }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes appear { to { opacity: 1; } }
+
+    @media (max-width: 900px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .tree { max-width: 460px; }
+    }
+    @media (max-width: 640px) { .tree-wrap { display: none; } }
+
+    /* ---------- Sections ---------- */
+    section { scroll-margin-top: 68px; }
+    .section { padding: clamp(64px, 9vw, 120px) 0; }
+    .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); align-items: end; margin-bottom: var(--s7); }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    .section-head p { color: var(--ink-muted); max-width: 52ch; }
+    @media (max-width: 760px) { .section-head { grid-template-columns: 1fr; gap: var(--s4); margin-bottom: var(--s6); } }
+
+    /* ---------- Directory ---------- */
+    .sector {
+      display: grid; grid-template-columns: 260px 1fr; gap: var(--s6);
+      padding: var(--s6) 0; border-top: 1px solid var(--line);
+    }
+    .sector:last-child { border-bottom: 1px solid var(--line); }
+    .sector h3 { font-size: 1.5rem; }
+    .sector-intro p { margin-top: var(--s2); color: var(--ink-muted); font-size: 0.9375rem; max-width: 30ch; }
+    .sector-cos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+    @media (max-width: 900px) { .sector { grid-template-columns: 1fr; gap: var(--s4); } .sector-intro p { max-width: 52ch; } }
+    @media (max-width: 600px) { .sector-cos { grid-template-columns: 1fr; } }
+
+    .co {
+      position: relative; display: flex; flex-direction: column; gap: var(--s4);
+      background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md);
+      padding: var(--s5); min-height: 200px;
+      transition: border-color .25s, box-shadow .25s var(--ease-out), transform .25s var(--ease-out);
+    }
+    .co-top { display: flex; align-items: center; gap: var(--s3); }
+    .mono {
+      flex: none; width: 44px; height: 44px; border-radius: var(--r-sm);
+      display: grid; place-items: center;
+      background: var(--navy-900); color: var(--gold-400);
+      font: 500 1.0625rem/1 var(--font-display); letter-spacing: 0.04em;
+    }
+    .co h4 { margin: 0; font: 600 1.0625rem/1.3 var(--font-body); }
+    .co p { color: var(--ink-muted); font-size: 0.9375rem; }
+    .co-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); font-size: 0.875rem; }
+    .status { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-muted); }
+    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--line); box-shadow: inset 0 0 0 1px #B9B09A; }
+    .status.live { color: #1F6B45; font-weight: 600; }
+    .status.live::before { background: #2E9B63; box-shadow: none; }
+    .co-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--gold-700); text-decoration: none; }
+    .co-link svg { width: 16px; height: 16px; transition: transform .25s var(--ease-out); }
+    .co-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-md); }
+    .co:has(.co-link):hover { border-color: var(--gold-500); box-shadow: 0 10px 28px -14px rgba(11, 27, 51, 0.35); transform: translateY(-2px); }
+    .co:has(.co-link):hover .co-link svg { transform: translate(2px, -2px); }
+    .co.featured { background: var(--navy-900); border-color: var(--navy-900); }
+    .co.featured h4 { color: var(--on-navy); }
+    .co.featured p { color: var(--on-navy-muted); }
+    .co.featured .mono { background: var(--gold-400); color: var(--navy-950); }
+    .co.featured .status.live { color: #7FD9A8; }
+    .co.featured .status.live::before { background: #7FD9A8; }
+    .co.featured .co-link { color: var(--gold-400); }
+
+    /* ---------- Leadership ---------- */
+    .leadership { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .leader { display: grid; grid-template-columns: auto 1fr; gap: var(--s6); align-items: center; max-width: 760px; }
+    .portrait {
+      width: 132px; height: 160px; border-radius: var(--r-md);
+      background: var(--navy-900); color: var(--gold-400);
+      display: grid; place-items: center;
+      font: 400 2.75rem/1 var(--font-display); letter-spacing: 0.02em;
+    }
+    .leader h3 { font-size: 1.75rem; }
+    .leader .role { margin-top: 4px; color: var(--gold-700); font-weight: 600; font-size: 0.9375rem; }
+    .leader p.bio { margin-top: var(--s3); color: var(--ink-muted); max-width: 52ch; }
+    .leader-note { margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 0.9375rem; max-width: 60ch; }
+    @media (max-width: 560px) { .leader { grid-template-columns: 1fr; gap: var(--s4); } .portrait { width: 96px; height: 116px; font-size: 2rem; } }
+
+    /* ---------- Contact ---------- */
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--s8); align-items: start; }
+    .contact-grid h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    .contact-grid .lede { margin-top: var(--s4); color: var(--ink-muted); max-width: 42ch; }
+    .contact-list { list-style: none; margin: var(--s6) 0 0; padding: 0; }
+    .contact-list li { padding: var(--s3) 0; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--ink-muted); }
+    .contact-list strong { display: block; color: var(--ink); font-weight: 600; }
+    @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: var(--s6); } }
+
+    form { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(20px, 4vw, 36px); display: grid; gap: var(--s5); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    label { display: grid; gap: 6px; font-size: 0.875rem; font-weight: 600; }
+    input, select, textarea {
+      font: 400 1rem/1.4 var(--font-body); color: var(--ink);
+      background: var(--ivory); border: 1px solid #8A8270; border-radius: var(--r-sm);
+      padding: 12px 14px; width: 100%;
+      transition: border-color .2s, background-color .2s;
+    }
+    input::placeholder, textarea::placeholder { color: #5A6480; }
+    input:hover, select:hover, textarea:hover { border-color: var(--ink-muted); }
+    input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 1px; background: var(--paper); border-color: var(--navy-700); }
+    input:user-invalid, textarea:user-invalid { border-color: #A3312A; }
+    textarea { min-height: 140px; resize: vertical; }
+    .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); }
+    .btn-navy { background: var(--navy-900); color: var(--on-navy); }
+    .btn-navy:hover { background: var(--navy-700); }
+    .btn-navy:disabled { opacity: .6; cursor: progress; }
+    .form-msg { font-size: 0.9375rem; color: var(--ink-muted); }
+    .form-msg.err { color: #A3312A; }
+    .form-msg.ok { color: #1F6B45; }
+
+    /* ---------- Footer ---------- */
+    .site-footer { background: var(--navy-950); color: var(--on-navy-muted); padding: var(--s8) 0 var(--s6); font-size: 0.9375rem; }
+    .foot-grid { display: grid; grid-template-columns: 1.2fr repeat(5, 1fr); gap: var(--s6); }
+    .foot-grid h5 { margin: 0 0 var(--s3); color: var(--on-navy); font: 600 0.8125rem/1.3 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; }
+    .foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .foot-grid a { text-decoration: none; }
+    .foot-grid a:hover { color: var(--on-navy); text-decoration: underline; }
+    .foot-brand p { margin-top: var(--s3); max-width: 28ch; }
+    .foot-base { margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid var(--line-on-navy); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3); font-size: 0.875rem; }
+    @media (max-width: 960px) { .foot-grid { grid-template-columns: repeat(3, 1fr); } .foot-brand { grid-column: 1 / -1; } }
+    @media (max-width: 520px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Shared AICL network bar is injected here by packages/network once network.js exists. -->
+  <div data-aicl-network></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="#top" aria-label="AICL home">
+        <b>AICL</b><i aria-hidden="true"></i><span>Group</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="#companies">Companies</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-gold" href="#contact">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <h1 id="hero-title">Ten companies. <em>One group.</em></h1>
+          <p>AICL is the parent of ten companies across commerce, travel and study, agency services, research and media. Each one runs on its own, and every one of them is a sister concern of AICL.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#companies">See our companies</a>
+            <a class="btn btn-ghost" href="#contact">Contact the group</a>
+          </div>
+        </div>
+
+        <div class="tree-wrap">
+          <svg class="tree" viewBox="0 0 440 340" role="img" aria-labelledby="tree-title">
+            <title id="tree-title">AICL, its five sectors, and the ten companies within them</title>
+            <!-- root to sector bus -->
+            <path class="ln" d="M220 66 V120"/>
+            <path class="ln l2" d="M44 120 H396"/>
+            <path class="ln l2" d="M44 120 V176 M132 120 V176 M220 120 V176 M308 120 V176 M396 120 V176"/>
+            <!-- sector to companies -->
+            <path class="ln ln-soft l3" d="M44 182 V214 M26 238 V214 H62 V238"/>
+            <path class="ln ln-soft l3" d="M132 182 V214 M114 238 V214 H150 V238"/>
+            <path class="ln ln-soft l3" d="M220 182 V214 M202 238 V214 H238 V238"/>
+            <path class="ln ln-soft l3" d="M308 182 V214 M290 238 V214 H326 V238"/>
+            <path class="ln ln-soft l3" d="M396 182 V214 M378 238 V214 H414 V238"/>
+
+            <circle class="node-root" cx="220" cy="40" r="26"/>
+            <text class="root-label" x="220" y="45">AICL</text>
+
+            <circle class="node-sector" cx="44" cy="179" r="5"/>
+            <circle class="node-sector" cx="132" cy="179" r="5"/>
+            <circle class="node-sector" cx="220" cy="179" r="5"/>
+            <circle class="node-sector" cx="308" cy="179" r="5"/>
+            <circle class="node-sector" cx="396" cy="179" r="5"/>
+
+            <g>
+              <circle class="node-co" cx="26" cy="244" r="6"/><circle class="node-co" cx="62" cy="244" r="6"/>
+              <circle class="node-co" cx="114" cy="244" r="6"/><circle class="node-co" cx="150" cy="244" r="6"/>
+              <circle class="node-co" cx="202" cy="244" r="6"/><circle class="node-co" cx="238" cy="244" r="6"/>
+              <circle class="node-co" cx="290" cy="244" r="6"/><circle class="node-co" cx="326" cy="244" r="6"/>
+              <circle class="node-co" cx="378" cy="244" r="6"/><circle class="node-co" cx="414" cy="244" r="6"/>
+            </g>
+
+            <text x="44" y="284">Commerce</text>
+            <text x="132" y="284">Travel</text><text x="132" y="300">&amp; Study</text>
+            <text x="220" y="284">Agency</text>
+            <text x="308" y="284">Research</text>
+            <text x="396" y="284">Media</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="companies" aria-labelledby="companies-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="companies-title">Our companies</h2>
+          <p>Ten companies in five sectors, plus the founder’s own site. Deshi Bazaar is live today, and the others are on their way.</p>
+        </div>
+
+        <div class="sector">
+          <div class="sector-intro">
+            <h3>Commerce &amp; Trade</h3>
+            <p>Selling and sourcing goods between Bangladesh and China.</p>
+          </div>
+          <div class="sector-cos">
+            <article class="co featured">
+              <div class="co-top"><span class="mono" aria-hidden="true">DB</span><h4>Deshi Bazaar</h4></div>
+              <p>An online store bringing Bangladeshi groceries and goods to customers in China.</p>
+              <div class="co-foot">
+                <span class="status live">Live</span>
+                <a class="co-link" href="https://aiclhq.github.io/Deshi_Bazaar/" rel="noopener">Visit store
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+                </a>
+              </div>
+            </article>
+            <article class="co">
+              <div class="co-top"><span class="mono" aria-hidden="true">AS</span><h4>Albar Sourcing &amp; Consultancy</h4></div>
+              <p>Product sourcing and business consultancy for companies buying from China.</p>
+              <div class="co-foot"><span class="status">Launching soon</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="sector">
+          <div class="sector-intro">
+            <h3>Travel &amp; Study</h3>
+            <p>Getting people between Bangladesh and China, and into universities abroad.</p>
+          </div>
+          <div class="sector-cos">
+            <article class="co">
+              <div class="co-top"><span class="mono" aria-hidden="true">TR</span><h4>China–BD Travel</h4></div>
+              <p>Air tickets between Bangladesh and China, in both directions.</p>
+              <div class="co-foot"><span class="status">Launching soon</span></div>
+            </article>
+            <article class="co">
+              <div class="co-top"><span class="mono" aria-hidden="true">SA</span><h4>Student Admission Consultancy</h4></div>
+              <p>Helping students apply to universities abroad.</p>
+              <div class="co-foot"><span class="status">Launching soon</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="sector">
+          <div class="sector-intro">
+            <h3>Agency Services</h3>
+            <p>Software, AI and editorial work for clients.</p>
+          </div>
+          <div class="sector-cos">
+            <article class="co">
+              <div class="co-top"><span class="mono" aria-hidden="true">VB</span><h4>Vob Agency</h4></div>
+              <p>AI and software services: websites, automation and custom tools.</p>
+              <div class="co-foot"><span class="status">Launching soon</span></div>
+            </article>
+            <article class="co">
+              <div class="co-top"><span class="mono" aria-hidden="true">NL</span><h4>Newsletter Agency</h4></div>
+              <p>Writes and designs newsletters for organisations, including AICL Weekly.</p>
+              <div class="co-foot"><span class="status">Launching soon</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="sector">
+          <div class="sector-intro">
+            <h3>Research</h3>
+            <p>Academic research and the teams behind it.</p>
+          </div>
+          <div class="sector-cos">
+            <article class="co">
+              <div class="co-top"><span class="mono" aria-hidden="true">SG</span><h4>Sigmah Research Lab</h4></div>
+              <p>Research projects and lab management under one roof.</p>
+              <div class="co-foot"><span class="status">Launching soon</span></div>
+            </article>
+            <article class="co">
+              <div class="co-top"><span class="mono" aria-hidden="true">HV</span><h4>Team HAVEN</h4></div>
+              <p>The Phitron thesis research team.</p>
+              <div class="co-foot"><span class="status">Launching soon</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="sector">
+          <div class="sector-intro">
+            <h3>Media</h3>
+            <p>Writing and video from across the group.</p>
+          </div>
+          <div class="sector-cos">
+            <article class="co">
+              <div class="co-top"><span class="mono" aria-hidden="true">BL</span><h4>AICL Blog</h4></div>
+              <p>Articles from every company in the group.</p>
+              <div class="co-foot"><span class="status">Launching soon</span></div>
+            </article>
+            <article class="co">
+              <div class="co-top"><span class="mono" aria-hidden="true">VL</span><h4>Daily Vlog</h4></div>
+              <p>Daily video logs.</p>
+              <div class="co-foot"><span class="status">Launching soon</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="sector">
+          <div class="sector-intro">
+            <h3>Founder</h3>
+            <p>The personal site of AICL’s founder.</p>
+          </div>
+          <div class="sector-cos">
+            <article class="co">
+              <div class="co-top"><span class="mono" aria-hidden="true">AB</span><h4>Abdullah Al Bari</h4></div>
+              <p>Founder profile, writing and projects.</p>
+              <div class="co-foot"><span class="status">Launching soon</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section leadership" id="leadership" aria-labelledby="leadership-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="leadership-title">Leadership</h2>
+          <p>AICL sets the direction; each company is run by its own team.</p>
+        </div>
+        <div class="leader">
+          <div class="portrait" aria-hidden="true">AB</div>
+          <div>
+            <h3>Abdullah Al Bari</h3>
+            <p class="role">Founder</p>
+            <p class="bio">Founded AICL and leads the group and its companies.</p>
+          </div>
+        </div>
+        <p class="leader-note">The leaders of each company will be listed here as it launches.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 id="contact-title">Get in touch</h2>
+          <p class="lede">Tell us which company you want to reach, or write to the group directly.</p>
+          <ul class="contact-list">
+            <li><strong>Partnerships</strong>Working with more than one AICL company.</li>
+            <li><strong>Customers</strong>Questions about an order, booking or application.</li>
+            <li><strong>Press</strong>Interviews and information about the group.</li>
+          </ul>
+        </div>
+
+        <!-- Set data-endpoint to the chosen form backend's URL. While empty, the form explains it isn't connected. -->
+        <form id="contact-form" data-endpoint="" novalidate>
+          <div class="row">
+            <label>Name<input name="name" autocomplete="name" required placeholder="Your name"></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          </div>
+          <label>Company
+            <select name="company">
+              <option value="aicl">AICL (the group)</option>
+              <option value="deshi-bazaar">Deshi Bazaar</option>
+              <option value="sourcing">Albar Sourcing &amp; Consultancy</option>
+              <option value="travel">China–BD Travel</option>
+              <option value="admission">Student Admission Consultancy</option>
+              <option value="vob">Vob Agency</option>
+              <option value="newsletter">Newsletter Agency</option>
+              <option value="sigmah">Sigmah Research Lab</option>
+              <option value="haven">Team HAVEN</option>
+              <option value="blog">AICL Blog</option>
+              <option value="vlog">Daily Vlog</option>
+            </select>
+          </label>
+          <label>Message<textarea name="message" required placeholder="How can we help?"></textarea></label>
+          <div class="form-foot">
+            <button class="btn btn-navy" type="submit">Send message</button>
+            <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="wordmark" href="#top" aria-label="AICL home"><b style="color: var(--on-navy)">AICL</b><i aria-hidden="true"></i><span>Group</span></a>
+          <p>The parent group of ten sister concerns.</p>
+        </div>
+        <div><h5>Commerce</h5><ul><li><a href="https://aiclhq.github.io/Deshi_Bazaar/">Deshi Bazaar</a></li><li>Albar Sourcing</li></ul></div>
+        <div><h5>Travel &amp; Study</h5><ul><li>China–BD Travel</li><li>Student Admission</li></ul></div>
+        <div><h5>Agency</h5><ul><li>Vob Agency</li><li>Newsletter Agency</li></ul></div>
+        <div><h5>Research</h5><ul><li>Sigmah Research Lab</li><li>Team HAVEN</li></ul></div>
+        <div><h5>Media</h5><ul><li>AICL Blog</li><li>Daily Vlog</li></ul></div>
+      </div>
+      <div class="foot-base">
+        <span>© 2026 AICL. All rights reserved.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.querySelector('.menu-btn');
+    const nav = document.getElementById('site-nav');
+    function setMenu(open) {
+      nav.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    menuBtn.addEventListener('click', () => setMenu(nav.classList.contains('open') ? false : true));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+    // Contact form
+    const form = document.getElementById('contact-form');
+    const msg = document.getElementById('form-msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.className = 'form-msg';
+      if (!form.checkValidity()) {
+        const first = form.querySelector(':invalid');
+        msg.textContent = first.type === 'email' && first.value
+          ? 'That email address doesn’t look right. Check it and try again.'
+          : 'Please fill in your name, email and message.';
+        msg.classList.add('err');
+        first.focus();
+        return;
+      }
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        msg.textContent = 'This form isn’t connected yet. Your message was not sent.';
+        msg.classList.add('err');
+        return;
+      }
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        msg.textContent = 'Thanks. Your message is on its way, and we’ll reply by email.';
+        msg.classList.add('ok');
+      } catch {
+        msg.textContent = 'Your message couldn’t be sent. Check your connection and try again.';
+        msg.classList.add('err');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Send message';
+      }
+    });
+  </script>
+</body>
+</html>
